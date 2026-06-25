@@ -1,0 +1,437 @@
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green: #4C8D2B;
+  --green-light: #f0f7ec;
+  --green-dark: #3a6d20;
+  --gold: #F6CF7A;
+  --black: #101820;
+  --gray-border: #e0e0e0;
+  --gray-bg: #f1f1f1;
+  --gray-text: #555;
+  --white: #ffffff;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --font-body: 'Schnebel Sans Pro', 'Inter', Arial, sans-serif;
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #f6f7f5;
+  color: var(--black);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.site-header {
+  background: var(--green);
+  padding: 48px 24px 40px;
+  text-align: center;
+}
+
+.header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.header-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.header-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.header-desc {
+  font-size: 16px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   MAIN LAYOUT
+   ============================================ */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.section-divider {
+  height: 2px;
+  background: var(--gray-border);
+  margin: 40px 0;
+  border-radius: 1px;
+}
+
+/* ============================================
+   CANDIDATE SECTION
+   ============================================ */
+.candidate-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.candidate-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.candidate-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: var(--green-light);
+  border: 1px solid #c2ddb0;
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+
+.candidate-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+/* ============================================
+   QUESTIONS ROW
+   ============================================ */
+.questions-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ============================================
+   QUESTION CARD
+   ============================================ */
+.question-card {
+  background: var(--white);
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.question-number {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-text);
+}
+
+.question-prompt {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--black);
+  flex-grow: 1;
+}
+
+.scale {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.score-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  background: var(--gray-bg);
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.15s ease;
+}
+
+.score-btn .pts {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1;
+}
+
+.score-btn .label {
+  font-size: 10px;
+  color: #999;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.score-btn:hover {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+
+.score-btn.selected {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.score-btn.selected .pts { color: var(--white); }
+.score-btn.selected .label { color: rgba(255,255,255,0.75); }
+
+.saved-msg {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  text-align: center;
+  min-height: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.saved-msg.show { opacity: 1; }
+
+/* ============================================
+   SUMMARY CARD
+   ============================================ */
+.summary-card {
+  background: var(--white);
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+
+.summary-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 14px;
+}
+
+.summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--gray-bg);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  min-height: 44px;
+}
+
+.summary-row .row-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.summary-row .row-max {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.summary-row .row-score {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.summary-row.missing .row-score {
+  font-size: 13px;
+  color: #bbb;
+  font-weight: 400;
+}
+
+.summary-total {
+  background: var(--green);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.total-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.total-fraction {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.total-score {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.total-max {
+  font-size: 16px;
+  color: rgba(255,255,255,0.55);
+}
+
+/* ============================================
+   COMPARISON
+   ============================================ */
+.comparison-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.comparison-heading {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.comparison-sub {
+  font-size: 15px;
+  color: var(--gray-text);
+  margin-top: -12px;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.comp-card {
+  background: var(--white);
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.comp-header {
+  background: var(--green);
+  padding: 16px 18px;
+}
+
+.comp-header .comp-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.comp-header .comp-total {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.comp-header .comp-max {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+}
+
+.comp-body {
+  padding: 12px 18px;
+  background: var(--gray-bg);
+}
+
+.comp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gray-border);
+  font-size: 14px;
+}
+
+.comp-row:last-child { border-bottom: none; }
+
+.comp-row .comp-q { color: var(--gray-text); }
+.comp-row .comp-q span { color: #bbb; font-size: 12px; }
+.comp-row .comp-val { font-weight: 700; color: var(--green); }
+.comp-row .comp-val.missing { color: #bbb; font-weight: 400; }
+
+/* ============================================
+   RESET
+   ============================================ */
+.reset-row {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.reset-btn {
+  padding: 12px 28px;
+  font-size: 15px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  background: #d71920;
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.reset-btn:hover { background: #b8141a; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 700px) {
+  .questions-row {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-title { font-size: 26px; }
+  .candidate-name { font-size: 22px; }
+}

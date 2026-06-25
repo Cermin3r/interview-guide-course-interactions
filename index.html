@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Interview Scoring — Interview Guide/Hiring Course Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-eyebrow">Instructional Design Portfolio</div>
+      <h1 class="header-title">Mock Interview Scoring</h1>
+      <p class="header-desc">A custom Rise 360 interaction that simulates the structured interview scoring process for managers. Score each candidate's responses, then compare your results side by side before making a hiring decision.</p>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- MARK SECTION -->
+    <section class="candidate-section">
+      <div class="candidate-label">
+        <span class="candidate-tag">Candidate A</span>
+        <h2 class="candidate-name">Mark</h2>
+      </div>
+
+      <div class="questions-row">
+        <!-- Mark Q5 -->
+        <div class="question-card">
+          <div class="question-number">Q5</div>
+          <p class="question-prompt">Using your interview guide, how did you score <strong>Mark</strong>'s answer to the question? <strong>Select point score below.</strong></p>
+          <div class="scale" id="markQ5Scale"></div>
+          <div class="saved-msg" id="markQ5Msg">✔ Score saved.</div>
+        </div>
+
+        <!-- Mark Q6 -->
+        <div class="question-card">
+          <div class="question-number">Q6</div>
+          <p class="question-prompt">Using your interview guide, how did you score <strong>Mark</strong>'s answer to the question? <strong>Select point score below.</strong></p>
+          <div class="scale" id="markQ6Scale"></div>
+          <div class="saved-msg" id="markQ6Msg">✔ Score saved.</div>
+        </div>
+
+        <!-- Mark Q7 -->
+        <div class="question-card">
+          <div class="question-number">Q7</div>
+          <p class="question-prompt">Using your interview guide, how did you score <strong>Mark</strong>'s answer to the question? <strong>Select point score below.</strong></p>
+          <div class="scale" id="markQ7Scale"></div>
+          <div class="saved-msg" id="markQ7Msg">✔ Score saved.</div>
+        </div>
+      </div>
+
+      <!-- Mark Summary -->
+      <div class="summary-card" id="markSummary">
+        <div class="summary-title">Mark's Score Summary</div>
+        <div class="summary-rows" id="markSummaryRows"></div>
+        <div class="summary-total">
+          <span class="total-label">Total Score</span>
+          <span class="total-fraction">
+            <span class="total-score" id="markTotal">—</span>
+            <span class="total-max">/ 11</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- JERRY SECTION -->
+    <section class="candidate-section">
+      <div class="candidate-label">
+        <span class="candidate-tag">Candidate B</span>
+        <h2 class="candidate-name">Jerry</h2>
+      </div>
+
+      <div class="questions-row">
+        <!-- Jerry Q5 -->
+        <div class="question-card">
+          <div class="question-number">Q5</div>
+          <p class="question-prompt">Using your interview guide, how did you score <strong>Jerry</strong>'s answer to the question? <strong>Select point score below.</strong></p>
+          <div class="scale" id="jerryQ5Scale"></div>
+          <div class="saved-msg" id="jerryQ5Msg">✔ Score saved.</div>
+        </div>
+
+        <!-- Jerry Q6 -->
+        <div class="question-card">
+          <div class="question-number">Q6</div>
+          <p class="question-prompt">Using your interview guide, how did you score <strong>Jerry</strong>'s answer to the question? <strong>Select point score below.</strong></p>
+          <div class="scale" id="jerryQ6Scale"></div>
+          <div class="saved-msg" id="jerryQ6Msg">✔ Score saved.</div>
+        </div>
+
+        <!-- Jerry Q7 -->
+        <div class="question-card">
+          <div class="question-number">Q7</div>
+          <p class="question-prompt">Using your interview guide, how did you score <strong>Jerry</strong>'s answer to the question? <strong>Select point score below.</strong></p>
+          <div class="scale" id="jerryQ7Scale"></div>
+          <div class="saved-msg" id="jerryQ7Msg">✔ Score saved.</div>
+        </div>
+      </div>
+
+      <!-- Jerry Summary -->
+      <div class="summary-card" id="jerrySummary">
+        <div class="summary-title">Jerry's Score Summary</div>
+        <div class="summary-rows" id="jerrySummaryRows"></div>
+        <div class="summary-total">
+          <span class="total-label">Total Score</span>
+          <span class="total-fraction">
+            <span class="total-score" id="jerryTotal">—</span>
+            <span class="total-max">/ 11</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- COMPARISON -->
+    <section class="comparison-section">
+      <h2 class="comparison-heading">Candidate Comparison</h2>
+      <p class="comparison-sub">Your scores side by side. Use this to inform your hiring decision.</p>
+
+      <div class="comparison-grid" id="comparisonGrid"></div>
+    </section>
+
+    <!-- RESET -->
+    <div class="reset-row">
+      <button class="reset-btn" id="resetBtn">Reset All Scores</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
